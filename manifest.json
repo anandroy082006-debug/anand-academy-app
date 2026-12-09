@@ -1,0 +1,25 @@
+{
+  "name": "Anand Academy - BSEB",
+  "short_name": "Anand Academy",
+  "description": "Anand Academy (Vill+Post - Sanjha, Rajoun, Banka, Bihar 813105) - Bihar Board Class 9-12 & Competition App by Anand Sir",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060A13",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/0f172a/f59e0b?text=AK",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://placehold.co/512x512/0f172a/f59e0b?text=ANAND+ACADEMY",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
