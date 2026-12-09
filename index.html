@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>आनंद अकैडमी (Anand Academy) | बिहार बोर्ड (BSEB)</title>
+
+    <!-- PWA Manifest (Blob URL so standalone single-file HTML also exposes a valid manifest) -->
+    <link id="dynamicManifestLink" rel="manifest" href="./manifest.json">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+            background-color: #060A13;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes emblemSpin3D {
+            0% { transform: perspective(900px) rotateY(0deg) scale(0.86); }
+            50% { transform: perspective(900px) rotateY(180deg) scale(1.05); }
+            100% { transform: perspective(900px) rotateY(360deg) scale(1); }
+        }
+        @keyframes ringOrbitCW {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes ringOrbitCCW {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        @keyframes auraPulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 0.95; transform: scale(1.08); }
+        }
+        @keyframes splashBarAnim {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .emblem-3d {
+            animation: emblemSpin3D 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-style: preserve-3d;
+        }
+        .ring-cw { animation: ringOrbitCW 6s linear infinite; }
+        .ring-ccw { animation: ringOrbitCCW 8.5s linear infinite; }
+        .aura-pulse { animation: auraPulse 2.4s ease-in-out infinite; }
+        .splash-bar { animation: splashBarAnim 3.2s ease-out forwards; }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .option-selected {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.24), rgba(245, 158, 11, 0.18));
+            border-color: #22D3EE !important;
+            box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24 relative selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- =====================================================================
+         1. 3D ROTATING EMBLEM INTRO SPLASH SCREEN
+         ===================================================================== -->
+    <div id="splashScreen" class="fixed inset-0 z-[110] bg-[#050811] flex flex-col items-center justify-center p-6 transition-opacity duration-500">
+        <div class="absolute w-72 h-72 rounded-full bg-amber-500/15 blur-3xl aura-pulse pointer-events-none"></div>
+        <div class="absolute w-64 h-64 rounded-full bg-cyan-500/15 blur-3xl aura-pulse pointer-events-none translate-x-8 translate-y-6"></div>
+
+        <div class="relative w-44 h-44 flex items-center justify-center mb-5">
+            <svg class="absolute inset-0 w-full h-full ring-cw" viewBox="0 0 200 200">
+                <defs>
+                    <linearGradient id="introRingGrad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FDE047"/>
+                        <stop offset="50%" stop-color="#F59E0B"/>
+                        <stop offset="100%" stop-color="#22D3EE"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" fill="none" stroke="url(#introRingGrad)" stroke-width="2.2" stroke-dasharray="16 10 6 10"/>
+                <circle cx="100" cy="8" r="5" fill="#FBBF24"/>
+                <circle cx="100" cy="192" r="5" fill="#22D3EE"/>
+            </svg>
+            <svg class="absolute inset-4 w-36 h-36 ring-ccw" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="7 7"/>
+            </svg>
+
+            <div id="splashEmblemHolder" class="emblem-3d w-28 h-28 rounded-full flex items-center justify-center shadow-[0_0_28px_rgba(245,158,11,0.55)]"></div>
+        </div>
+
+        <div class="text-center z-10 max-w-sm">
+            <span class="px-3 py-1 rounded-full text-[10px] font-extrabold tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                बिहार बोर्ड (BSEB) • 9th - 12th & Competition
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold mt-2 bg-gradient-to-r from-amber-300 via-white to-cyan-300 bg-clip-text text-transparent">
+                आनंद अकैडमी
+            </h1>
+            <p class="text-xs font-bold text-amber-400 mt-0.5">ANAND ACADEMY</p>
+            <p id="splashLocationLine" class="text-[11px] text-slate-300 mt-1.5 font-semibold">
+                डायरेक्टर: आनंद सर • Vill+Post - Sanjha, Rajoun, Banka, Bihar 813105
+            </p>
+        </div>
+
+        <div class="w-64 sm:w-72 mt-5 z-10">
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                <div id="splashProgressBar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-cyan-400 splash-bar"></div>
+            </div>
+            <p class="text-[11px] text-cyan-300 text-center mt-2 font-bold animate-pulse">
+                50 VVI ऑब्जेक्टिव, दुनमरा व पचमरा लोड हो रहे हैं...
+            </p>
+        </div>
+
+        <button onclick="finishSplashIntro()" class="mt-5 px-4 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-slate-300 text-xs font-bold hover:text-white transition z-10">
+            आगे बढ़ें →
+        </button>
+    </div>
+
+    <!-- Subtle Background Watermark -->
+    <div id="bgWatermark" class="fixed inset-0 pointer-events-none flex flex-col items-center justify-center z-0 opacity-[0.03] select-none overflow-hidden"></div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-[105] hidden w-[92%] max-w-sm">
+        <div class="bg-slate-900/95 border border-amber-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <div id="toastIconBox" class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <p id="toastText" class="text-xs sm:text-sm font-semibold leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. TOP HEADER (EMBLEM, REPLAY INTRO, INSTALL APP, DIRECTOR PORTAL)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
+        <div class="max-w-5xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div onclick="navigateTo('home')" class="flex items-center gap-2.5 cursor-pointer min-w-0">
+                <div id="headerEmblemHolder" class="w-11 h-11 rounded-full shrink-0"></div>
+                <div class="truncate">
+                    <h1 id="headerBrandTitle" class="text-sm sm:text-base font-extrabold text-white truncate">
+                        आनंद अकैडमी (Anand Academy)
+                    </h1>
+                    <p id="headerBrandSub" class="text-[10px] sm:text-[11px] text-amber-400 font-bold truncate">
+                        आनंद अकैडमी | संझा, रजौन, बांका, 813105
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="replayIntroAnimation()" class="w-8 h-8 rounded-xl bg-slate-800/90 border border-slate-700 text-cyan-400 flex items-center justify-center text-xs hover:border-cyan-400 transition" title="3D इंट्रो देखें">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+                <button id="installAppHeaderBtn" onclick="triggerPwaInstallOrGuide()" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-extrabold text-[11px] flex items-center gap-1 hover:bg-emerald-500/30 transition">
+                    <i class="fa-solid fa-download"></i>
+                    <span>इंस्टॉल</span>
+                </button>
+                <button onclick="openDirectorPortalModal()" class="px-2.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/45 text-amber-300 font-extrabold text-[11px] flex items-center gap-1 hover:bg-amber-500/25 transition">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>डायरेक्टर</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Class / Exam Switcher Strip -->
+        <div class="max-w-5xl mx-auto px-3.5 pb-2.5 pt-0.5">
+            <div id="classStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        </div>
+    </header>
+
+    <!-- Main Content View -->
+    <main id="mainContent" class="max-w-5xl mx-auto px-3.5 pt-3.5 relative z-10"></main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-slate-800/90 px-2 py-1.5">
+        <div class="max-w-5xl mx-auto grid grid-cols-5 gap-1">
+            <button onclick="navigateTo('home')" data-tab="home" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-amber-400 bg-amber-500/10 transition">
+                <i class="fa-solid fa-house text-base mb-0.5"></i>
+                <span class="text-[10px] font-bold">होम</span>
+            </button>
+            <button onclick="navigateTo('chapters')" data-tab="chapters" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition">
+                <i class="fa-solid fa-book-open text-base mb-0.5"></i>
+                <span class="text-[10px] font-bold">चैप्टर & VVI</span>
+            </button>
+            <button onclick="navigateTo('tests')" data-tab="tests" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition">
+                <i class="fa-solid fa-bolt text-base mb-0.5"></i>
+                <span class="text-[10px] font-bold">टेस्ट</span>
+            </button>
+            <button onclick="navigateTo('folders')" data-tab="folders" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition">
+                <i class="fa-solid fa-folder-tree text-base mb-0.5"></i>
+                <span class="text-[10px] font-bold">फ़ोल्डर</span>
+            </button>
+            <button onclick="navigateTo('results')" data-tab="results" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 transition">
+                <i class="fa-solid fa-square-poll-vertical text-base mb-0.5"></i>
+                <span class="text-[10px] font-bold">रिजल्ट</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         3. FULLSCREEN 50-VVI CBT ONLINE TEST OVERLAY
+         ===================================================================== -->
+    <div id="cbtOverlay" class="fixed inset-0 z-[90] bg-[#050811] hidden flex-col overflow-y-auto">
+        <div class="sticky top-0 z-20 bg-slate-950/95 border-b border-cyan-500/30 px-4 py-3 flex items-center justify-between backdrop-blur-md">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="exitCbtTest()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="truncate">
+                    <span id="cbtBadgeLabel" class="text-[10px] font-extrabold text-cyan-400">बिहार बोर्ड लाइव CBT</span>
+                    <h2 id="cbtHeadingTitle" class="text-sm font-extrabold text-white truncate">अध्याय टेस्ट</h2>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 font-mono font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="cbtClockText">35:00</span>
+                </div>
+                <button onclick="toggleCbtPalette()" class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center" title="प्रश्न पैलेट">
+                    <i class="fa-solid fa-grip"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cbtPalettePanel" class="hidden bg-slate-900 border-b border-slate-800 px-4 py-3 max-h-56 overflow-y-auto">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex items-center justify-between mb-2 text-xs font-bold">
+                    <span class="text-white">प्रश्न सूची</span>
+                    <div class="flex items-center gap-3 text-[10px]">
+                        <span class="text-emerald-400">● हल किया</span>
+                        <span class="text-amber-400">● रिव्यू</span>
+                        <span class="text-slate-400">● बाकी</span>
+                    </div>
+                </div>
+                <div id="cbtPaletteButtons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+            </div>
+        </div>
+
+        <div id="cbtStage" class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 flex flex-col justify-between"></div>
+    </div>
+
+    <!-- =====================================================================
+         4. SHARED MODAL DIALOG (OTP REGISTRATION, DIRECTOR, UPI, PWA GUIDE)
+         ===================================================================== -->
+    <div id="dialogBackdrop" class="fixed inset-0 z-[95] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3.5">
+        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-2xl p-5 relative">
+            <button id="dialogCloseBtn" onclick="closeDialog()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="dialogBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. PERSISTENT STORAGE & DEFAULT DATA MODEL
+        // =====================================================================
+        const APP_STORAGE_KEY = 'anand_academy_sanjha_bseb_v4';
+        const STUDENT_REG_KEY = 'anand_academy_student_reg_v4';
+        const MAX_DIRECTOR_ATTEMPTS = 3;
+        const DIRECTOR_LOCK_DURATION_MS = 15 * 60 * 1000;
+
+        const CLASS_EXAM_OPTIONS = [
+            { id: '9th', label: 'Class 9th', hi: 'कक्षा 9वीं' },
+            { id: '10th', label: 'Class 10th', hi: 'मैट्रिक 10वीं' },
+            { id: '11th', label: 'Class 11th', hi: 'कक्षा 11वीं' },
+            { id: '12th Science', label: '12th Science', hi: '12वीं साइंस' },
+            { id: '12th Math', label: '12th Math', hi: '12वीं गणित' },
+            { id: '12th Commerce', label: '12th Commerce', hi: '12वीं कॉमर्स' },
+            { id: '12th Arts', label: '12th Arts', hi: '12वीं आर्ट्स' },
+            { id: 'Competition', label: 'Competition', hi: 'प्रतियोगिता' }
+        ];
+
+        const SUBJECTS_BY_CLASS = {
+            '9th': [
+                { id: 'phy', name: 'भौतिकी (Physics)', icon: 'fa-bolt' },
+                { id: 'chem', name: 'रसायन शास्त्र (Chemistry)', icon: 'fa-flask' },
+                { id: 'bio', name: 'जीव विज्ञान (Biology)', icon: 'fa-dna' },
+                { id: 'math', name: 'गणित (Mathematics)', icon: 'fa-square-root-variable' },
+                { id: 'hist', name: 'इतिहास व सामाजिक विज्ञान', icon: 'fa-landmark' }
+            ],
+            '10th': [
+                { id: 'phy', name: 'भौतिकी (Physics)', icon: 'fa-bolt' },
+                { id: 'chem', name: 'रसायन शास्त्र (Chemistry)', icon: 'fa-vial' },
+                { id: 'bio', name: 'जीव विज्ञान (Biology)', icon: 'fa-heart-pulse' },
+                { id: 'math', name: 'गणित (Mathematics)', icon: 'fa-calculator' },
+                { id: 'hist', name: 'इतिहास व सामाजिक विज्ञान', icon: 'fa-monument' }
+            ],
+            '11th': [
+                { id: 'phy', name: 'भौतिकी (Physics)', icon: 'fa-bolt' },
+                { id: 'chem', name: 'रसायन शास्त्र (Chemistry)', icon: 'fa-flask-vial' },
+                { id: 'bio', name: 'जीव विज्ञान (Biology)', icon: 'fa-dna' },
+                { id: 'math', name: 'गणित (Mathematics)', icon: 'fa-infinity' },
+                { id: 'comm', name: 'वाणिज्य (Commerce)', icon: 'fa-coins' },
+                { id: 'hist', name: 'इतिहास (History / Arts)', icon: 'fa-landmark' }
+            ],
+            '12th Science': [
+                { id: 'phy', name: 'भौतिकी (Physics)', icon: 'fa-bolt' },
+                { id: 'chem', name: 'रसायन शास्त्र (Chemistry)', icon: 'fa-flask-vial' },
+                { id: 'bio', name: 'जीव विज्ञान (Biology)', icon: 'fa-dna' },
+                { id: 'math', name: 'गणित (Mathematics)', icon: 'fa-infinity' }
+            ],
+            '12th Math': [
+                { id: 'math', name: 'गणित (Mathematics)', icon: 'fa-infinity' },
+                { id: 'phy', name: 'भौतिकी (Physics)', icon: 'fa-bolt' },
+                { id: 'chem', name: 'रसायन शास्त्र (Chemistry)', icon: 'fa-flask-vial' }
+            ],
+            '12th Commerce': [
+                { id: 'comm', name: 'लेखाशास्त्र व व्यवसाय (Commerce)', icon: 'fa-briefcase' },
+                { id: 'math', name: 'व्यावसायिक गणित / सांख्यिकी', icon: 'fa-chart-line' }
+            ],
+            '12th Arts': [
+                { id: 'hist', name: 'इतिहास (History)', icon: 'fa-monument' },
+                { id: 'bio', name: 'भूगोल व मानव विज्ञान', icon: 'fa-globe' }
+            ],
+            'Competition': [
+                { id: 'math', name: 'अंकगणित व एडवांस मैथ', icon: 'fa-calculator' },
+                { id: 'phy', name: 'सामान्य विज्ञान (भौतिकी)', icon: 'fa-atom' },
+                { id: 'hist', name: 'भारतीय इतिहास व सामान्य ज्ञान', icon: 'fa-award' }
+            ]
+        };
+
+        const DEFAULT_CHAPTERS = [
+            // Class 10th Chapters
+            { id: '10-phy-1', cls: '10th', subj: 'phy', num: 1, title: 'प्रकाश का परावर्तन तथा अपवर्तन', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '10-phy-2', cls: '10th', subj: 'phy', num: 2, title: 'मानव नेत्र तथा रंगबिरंगा संसार', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '10-phy-3', cls: '10th', subj: 'phy', num: 3, title: 'विद्युत धारा एवं विद्युत परिपथ', folder: 'paid_test', isPaid: true, price: 49 },
+            { id: '10-chem-1', cls: '10th', subj: 'chem', num: 1, title: 'रासायनिक अभिक्रियाएँ एवं समीकरण', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '10-chem-2', cls: '10th', subj: 'chem', num: 2, title: 'अम्ल, क्षारक एवं लवण', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '10-chem-3', cls: '10th', subj: 'chem', num: 3, title: 'धातु एवं अधातु', folder: 'paid_test', isPaid: true, price: 49 },
+            { id: '10-bio-1', cls: '10th', subj: 'bio', num: 1, title: 'जैव प्रक्रम (पोषण, श्वसन, परिवहन, उत्सर्जन)', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '10-bio-2', cls: '10th', subj: 'bio', num: 2, title: 'नियंत्रण एवं समन्वय तथा जनन', folder: 'paid_course', isPaid: true, price: 59 },
+            { id: '10-math-1', cls: '10th', subj: 'math', num: 1, title: 'वास्तविक संख्याएँ एवं बहुपद', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '10-math-2', cls: '10th', subj: 'math', num: 2, title: 'दो चर वाले रैखिक समीकरण व द्विघात समीकरण', folder: 'paid_test', isPaid: true, price: 49 },
+            { id: '10-math-3', cls: '10th', subj: 'math', num: 3, title: 'त्रिकोणमिति का परिचय एवं सर्वसमिकाएँ', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '10-hist-1', cls: '10th', subj: 'hist', num: 1, title: 'यूरोप में राष्ट्रवाद एवं भारत में राष्ट्रवाद', folder: 'chapter', isPaid: false, price: 0 },
+
+            // Class 12th Science & Math Chapters
+            { id: '12s-phy-1', cls: '12th Science', subj: 'phy', num: 1, title: 'वैद्युत आवेश तथा क्षेत्र एवं स्थिरवैद्युत विभव', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '12s-phy-2', cls: '12th Science', subj: 'phy', num: 2, title: 'धारा विद्युत (Current Electricity)', folder: 'paid_course', isPaid: true, price: 79 },
+            { id: '12s-phy-3', cls: '12th Science', subj: 'phy', num: 3, title: 'प्रकाशिकी (किरण प्रकाशिकी एवं तरंग प्रकाशिकी)', folder: 'paid_test', isPaid: true, price: 79 },
+            { id: '12s-chem-1', cls: '12th Science', subj: 'chem', num: 1, title: 'विलयन (Solutions) एवं वैद्युत रसायन', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '12s-chem-2', cls: '12th Science', subj: 'chem', num: 2, title: 'रासायनिक बलगतिकी एवं उपसहसंयोजन यौगिक', folder: 'paid_course', isPaid: true, price: 79 },
+            { id: '12s-bio-1', cls: '12th Science', subj: 'bio', num: 1, title: 'पुष्पी पादपों तथा मानव में जनन', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '12s-bio-2', cls: '12th Science', subj: 'bio', num: 2, title: 'वंशागति का आण्विक आधार एवं जैव प्रौद्योगिकी', folder: 'paid_test', isPaid: true, price: 79 },
+            { id: '12s-math-1', cls: '12th Science', subj: 'math', num: 1, title: 'प्रतिलोम त्रिकोणमितीय फलन, आव्यूह एवं सारणिक', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '12s-math-2', cls: '12th Science', subj: 'math', num: 2, title: 'अवकलन एवं समाकलन (Calculus)', folder: 'paid_course', isPaid: true, price: 99 },
+
+            { id: '12m-math-1', cls: '12th Math', subj: 'math', num: 1, title: 'संबंध, फलन, आव्यूह और सारणिक', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '12m-math-2', cls: '12th Math', subj: 'math', num: 2, title: 'निश्चित समाकलन तथा अवकल समीकरण', folder: 'paid_course', isPaid: true, price: 99 },
+            { id: '12m-phy-1', cls: '12th Math', subj: 'phy', num: 1, title: 'स्थिरवैद्युतिकी, चुंबकत्व एवं प्रत्यावर्ती धारा', folder: 'chapter', isPaid: false, price: 0 },
+
+            // Class 12th Commerce & Arts
+            { id: '12c-comm-1', cls: '12th Commerce', subj: 'comm', num: 1, title: 'साझेदारी खाते, कंपनी अंश व प्रबंध के सिद्धांत', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '12c-comm-2', cls: '12th Commerce', subj: 'comm', num: 2, title: 'नियोजन, विपणन एवं वित्तीय बाजार', folder: 'paid_course', isPaid: true, price: 69 },
+            { id: '12a-hist-1', cls: '12th Arts', subj: 'hist', num: 1, title: 'हड़प्पा सभ्यता, मौर्य साम्राज्य व 1857 की क्रांति', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '12a-hist-2', cls: '12th Arts', subj: 'hist', num: 2, title: 'भारतीय राष्ट्रीय आंदोलन एवं संविधान निर्माण', folder: 'paid_test', isPaid: true, price: 69 },
+
+            // Class 9th, 11th & Competition
+            { id: '9-phy-1', cls: '9th', subj: 'phy', num: 1, title: 'गति, बल तथा गति के नियम', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '9-math-1', cls: '9th', subj: 'math', num: 1, title: 'संख्या पद्धति, बहुपद एवं ज्यामिति', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '11-phy-1', cls: '11th', subj: 'phy', num: 1, title: 'मात्रक, विमा एवं सरल रेखा में गति', folder: 'chapter', isPaid: false, price: 0 },
+            { id: '11-comm-1', cls: '11th', subj: 'comm', num: 1, title: 'लेखांकन के मूल सिद्धांत एवं जर्नल', folder: 'chapter', isPaid: false, price: 0 },
+            { id: 'comp-math-1', cls: 'Competition', subj: 'math', num: 1, title: 'प्रतिशत, लाभ-हानि, अनुपात व समय-कार्य', folder: 'weekly_free', isPaid: false, price: 0 },
+            { id: 'comp-hist-1', cls: 'Competition', subj: 'hist', num: 1, title: 'प्राचीन-मध्यकालीन भारत एवं आधुनिक इतिहास VVI', folder: 'paid_test', isPaid: true, price: 59 }
+        ];
+
+        const QUESTION_BANK = {
+            phy: {
+                mcqs: [
+                    { q: 'गोलीय दर्पण की फोकस दूरी (f) और वक्रता त्रिज्या (R) में क्या संबंध है?', opts: ['R = f', 'f = R/2', 'f = 2R', 'R = f/3'], ans: 1, exp: 'गोलीय दर्पण की फोकस दूरी वक्रता त्रिज्या की आधी होती है: f = R/2.' },
+                    { q: 'स्पष्ट दृष्टि की न्यूनतम दूरी (सामान्य आँख के लिए) कितनी होती है?', opts: ['25 cm', '2.5 cm', '25 m', '100 cm'], ans: 0, exp: 'स्वस्थ मानव नेत्र के लिए स्पष्ट दृष्टि की न्यूनतम दूरी 25 cm होती है।' },
+                    { q: 'विद्युत शक्ति (Electric Power) का SI मात्रक क्या होता है?', opts: ['जूल', 'वोल्ट', 'वाट (Watt)', 'ओम'], ans: 2, exp: 'विद्युत शक्ति का SI मात्रक वाट (W) है।' },
+                    { q: 'चुंबकीय क्षेत्र की तीव्रता का SI मात्रक क्या है?', opts: ['वेबर', 'टेस्ला (Tesla)', 'हेनरी', 'फैराड'], ans: 1, exp: 'चुंबकीय क्षेत्र की तीव्रता का SI मात्रक टेस्ला (T) है।' },
+                    { q: 'प्रत्यावर्ती धारा (AC) की आवृत्ति भारत में कितनी होती है?', opts: ['60 Hz', '50 Hz', '100 Hz', '25 Hz'], ans: 1, exp: 'भारत में घरेलू AC सप्लाई की आवृत्ति 50 Hz है।' }
+                ],
+                shorts: [
+                    { q: 'उत्तल दर्पण और अवतल दर्पण में दो मुख्य अंतर लिखें। (दुनमरा — 2 अंक VVI)', a: '1. परावर्तक सतह: अवतल दर्पण की परावर्तक सतह अंदर धँसी होती है, जबकि उत्तल दर्पण की सतह बाहर उभरी होती है।\n2. प्रतिबिंब: अवतल दर्पण वास्तविक व आभासी दोनों प्रतिबिंब बनाता है, जबकि उत्तल दर्पण सदैव सीधा, छोटा और आभासी प्रतिबिंब बनाता है।' },
+                    { q: 'विद्युत परिपथ में फ्यूज तार का क्या महत्व है? (दुनमरा — 2 अंक VVI)', a: 'फ्यूज तार उच्च प्रतिरोध और कम गलनांक वाला तार होता है। लघुपथन या अतिभारण की स्थिति में अधिक धारा बहने पर यह पिघलकर परिपथ को तोड़ देता है और उपकरणों को जलने से बचाता है।' }
+                ],
+                longs: [
+                    { q: 'ओम का नियम क्या है? परिपथ चित्र सहित इसका सत्यापन लिखें। (पचमरा — 5 अंक VVI)', a: 'ओम के नियम के अनुसार, यदि किसी चालक का ताप और अन्य भौतिक अवस्थाएँ स्थिर रहें, तो उससे प्रवाहित धारा (I) उसके सिरों के विभवांतर (V) के समानुपाती होती है।\nअर्थात् V ∝ I या V = I·R (जहाँ R प्रतिरोध है)।\n\nसत्यापन:\n• परिपथ में प्रतिरोधक, अमीटर (श्रेणी में), वोल्टमीटर (समानांतर में), कुंजी और बैटरी जोड़ते हैं।\n• धारा व विभवांतर के भिन्न मानों पर V/I का अनुपात स्थिर प्राप्त होता है और V–I ग्राफ मूल बिंदु से गुजरने वाली सीधी रेखा होती है।' }
+                ]
+            },
+            chem: {
+                mcqs: [
+                    { q: 'लोहे में जंग लगना किस प्रकार की रासायनिक अभिक्रिया है?', opts: ['अपचयन', 'संक्षारण / ऑक्सीकरण', 'वियोजन', 'उदासीनीकरण'], ans: 1, exp: 'नमी व वायु की उपस्थिति में लोहे का संक्षारण ऑक्सीकरण प्रक्रम है।' },
+                    { q: 'शुद्ध जल का pH मान कितना होता है?', opts: ['0', '5', '7', '14'], ans: 2, exp: 'शुद्ध जल उदासीन होता है, इसलिए इसका pH मान 7 होता है।' },
+                    { q: 'ऐल्कोहॉल (-OH) श्रेणी का क्रियात्मक समूह कौन-सा है?', opts: ['-CHO', '-COOH', '-OH', '>C=O'], ans: 2, exp: 'ऐल्कोहॉल का क्रियात्मक समूह -OH है।' }
+                ],
+                shorts: [
+                    { q: 'उदासीनीकरण अभिक्रिया किसे कहते हैं? उदाहरण दें। (दुनमरा — 2 अंक)', a: 'अम्ल और क्षारक परस्पर अभिक्रिया करके लवण तथा जल बनाते हैं, इसे उदासीनीकरण अभिक्रिया कहते हैं।\nउदाहरण: HCl + NaOH → NaCl + H₂O.' }
+                ],
+                longs: [
+                    { q: 'संक्षारण क्या है? लोहे को जंग लगने से बचाने के प्रमुख उपाय लिखें। (पचमरा — 5 अंक)', a: 'वायु व नमी के संपर्क में धातु की ऊपरी सतह के क्षय होने को संक्षारण कहते हैं।\nउपाय:\n1. पेंट या ग्रीस लगाना\n2. यशदलेपन (जस्ते की परत चढ़ाना)\n3. मिश्रधातु (जैसे स्टेनलेस स्टील) बनाना\n4. विद्युत लेपन (Electroplating)' }
+                ]
+            },
+            bio: {
+                mcqs: [
+                    { q: 'प्रकाश संश्लेषण किस कोशिकांग में संपन्न होता है?', opts: ['माइटोकॉन्ड्रिया', 'हरितलवक (Chloroplast)', 'राइबोसोम', 'लाइसोसोम'], ans: 1, exp: 'प्रकाश संश्लेषण हरितलवक में होता है।' },
+                    { q: 'मनुष्य में वृक्क (Kidney) किस तंत्र से संबंधित है?', opts: ['श्वसन तंत्र', 'उत्सर्जन तंत्र', 'पाचन तंत्र', 'तंत्रिका तंत्र'], ans: 1, exp: 'वृक्क उत्सर्जन तंत्र का प्रमुख अंग है।' },
+                    { q: 'DNA मुख्यतः कोशिका के किस भाग में पाया जाता है?', opts: ['केंद्रक (Nucleus)', 'कोशिका भित्ति', 'रिक्तिका', 'गोलगी काय'], ans: 0, exp: 'DNA मुख्यतः केंद्रक में पाया जाता है।' }
+                ],
+                shorts: [
+                    { q: 'धमनी और शिरा में दो अंतर स्पष्ट करें। (दुनमरा — 2 अंक)', a: '1. धमनी रक्त को हृदय से शरीर के अंगों तक ले जाती है, जबकि शिरा रक्त को अंगों से हृदय में लाती है।\n2. धमनी की भित्ति मोटी व लचीली होती है, जबकि शिरा की भित्ति पतली होती है।' }
+                ],
+                longs: [
+                    { q: 'प्रकाश संश्लेषण की प्रक्रिया का वर्णन करें तथा समीकरण लिखें। (पचमरा — 5 अंक)', a: 'हरे पौधे सूर्य प्रकाश व क्लोरोफिल की उपस्थिति में CO₂ और H₂O से ग्लूकोज बनाते हैं।\nसमीकरण: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O.\nयह प्रक्रिया क्लोरोफिल द्वारा प्रकाश ऊर्जा अवशोषण, जल अपघटन और CO₂ अपचयन से पूरी होती है।' }
+                ]
+            },
+            math: {
+                mcqs: [
+                    { q: 'द्विघात समीकरण ax² + bx + c = 0 (a ≠ 0) के मूल कब वास्तविक व समान होते हैं?', opts: ['D > 0', 'D = 0', 'D < 0', 'D ≠ 0'], ans: 1, exp: 'जब विविक्तकर D = b² - 4ac = 0 होता है, तो मूल वास्तविक और समान होते हैं।' },
+                    { q: 'sin 30° + cos 60° का मान क्या है?', opts: ['1/2', '1', '√3/2', '0'], ans: 1, exp: '1/2 + 1/2 = 1.' },
+                    { q: 'प्रथम पाँच प्राकृत संख्याओं का माध्य क्या है?', opts: ['2', '3', '3.5', '4'], ans: 1, exp: '(1+2+3+4+5)/5 = 3.' }
+                ],
+                shorts: [
+                    { q: '96 और 404 का HCF और LCM अभाज्य गुणनखंड विधि से निकालें। (दुनमरा — 2 अंक)', a: '96 = 2⁵ × 3, 404 = 2² × 101.\nHCF = 2² = 4, LCM = (96 × 404) / 4 = 9696.' }
+                ],
+                longs: [
+                    { q: 'सिद्ध कीजिए कि √3 एक अपरिमेय संख्या है। (पचमरा — 5 अंक VVI)', a: 'माना √3 = p/q जहाँ p व q सह-अभाज्य पूर्णांक हैं तथा q ≠ 0।\n3 = p²/q² ⇒ p² = 3q² ⇒ 3, p को विभाजित करता है।\nमाना p = 3m ⇒ 9m² = 3q² ⇒ q² = 3m² ⇒ 3, q को भी विभाजित करता है।\nइससे सह-अभाज्य होने का विरोधाभास उत्पन्न होता है; अतः √3 अपरिमेय है।' }
+                ]
+            },
+            comm: {
+                mcqs: [
+                    { q: 'लेखांकन का प्राथमिक उद्देश्य क्या है?', opts: ['व्यावसायिक लेनदेनों का व्यवस्थित अभिलेखन', 'विज्ञापन करना', 'कर चोरी करना', 'कर्मचारी हटाना'], ans: 0, exp: 'लेखांकन वित्तीय लेनदेनों को क्रमबद्ध रूप से दर्ज करने की कला है।' },
+                    { q: 'प्रबंध के मुख्य कार्यों में क्या शामिल है?', opts: ['नियोजन व संगठन', 'निर्देशन व नियंत्रण', 'ये सभी', 'कोई नहीं'], ans: 2, exp: 'नियोजन, संगठन, नियुक्ति, निर्देशन और नियंत्रण प्रबंध के मुख्य कार्य हैं।' }
+                ],
+                shorts: [
+                    { q: 'साझेदारी संलेख (Partnership Deed) क्या है? (दुनमरा — 2 अंक)', a: 'साझेदारों के बीच आपसी अधिकारों, कर्तव्यों, पूँजी, लाभ-हानि विभाजन अनुपात और नियमों को स्पष्ट करने वाला लिखित प्रलेख साझेदारी संलेख कहलाता है।' }
+                ],
+                longs: [
+                    { q: 'नियोजन (Planning) की परिभाषा दें तथा इसकी चार प्रमुख विशेषताएँ लिखें। (पचमरा — 5 अंक)', a: 'नियोजन का अर्थ भविष्य में क्या करना है, कैसे करना है और कब करना है—इसका पूर्व निर्धारण है।\nविशेषताएँ:\n1. यह लक्ष्य-उन्मुख प्रक्रिया है।\n2. यह प्रबंध का प्राथमिक कार्य है।\n3. यह सर्वव्यापी है।\n4. यह भविष्य उन्मुख और सतत प्रक्रिया है।' }
+                ]
+            },
+            hist: {
+                mcqs: [
+                    { q: 'हड़प्पा सभ्यता का सबसे प्रसिद्ध पुरास्थल कौन-सा है?', opts: ['मोहनजोदड़ो', 'सारनाथ', 'नालंदा', 'पाटलिपुत्र'], ans: 0, exp: 'सिंधु घाटी सभ्यता के प्रमुख केंद्रों में हड़प्पा व मोहनजोदड़ो अग्रणी हैं।' },
+                    { q: '1857 की क्रांति का तात्कालिक कारण क्या था?', opts: ['चर्बी वाले कारतूस', 'अकाल', 'रेलवे निर्माण', 'कर वृद्धि'], ans: 0, exp: 'एनफील्ड राइफल के चर्बी वाले कारतूस 1857 के विद्रोह का तात्कालिक कारण बने।' }
+                ],
+                shorts: [
+                    { q: 'असहयोग आंदोलन के दो प्रमुख उद्देश्य लिखें। (दुनमरा — 2 अंक)', a: '1. खिलाफत के मुद्दे का समाधान।\n2. स्वराज्य की स्थापना तथा ब्रिटिश अन्याय के विरुद्ध शांतिपूर्ण विरोध।' }
+                ],
+                longs: [
+                    { q: '1857 के विद्रोह के प्रमुख कारणों का वर्णन करें। (पचमरा — 5 अंक)', a: '1857 के विद्रोह के पीछे राजनीतिक, आर्थिक, सामाजिक-धार्मिक और सैन्य कारण थे:\n• राजनीतिक: व्यपगत का सिद्धांत (Doctrine of Lapse)\n• आर्थिक: किसानों व दस्तकारों का शोषण\n• धार्मिक/सैनिक: चर्बी वाले कारतूस व भेदभाव।' }
+                ]
+            }
+        };
+
+        const DEFAULT_STATE = {
+            settings: {
+                academyName: 'आनंद अकैडमी (Anand Academy)',
+                directorName: 'आनंद सर',
+                location: 'Vill+Post - Sanjha, Rajoun, Banka, Bihar 813105',
+                shortBadgeText: 'आनंद अकैडमी | संझा, रजौन, बांका, 813105',
+                directorWhatsApp: '910000000000',
+                upiId: 'anandsir@upi',
+                customEmblemDataUrl: '',
+                directorKeyHash: '',
+                failedAttempts: 0,
+                lockedUntil: 0,
+                notice: 'आनंद अकैडमी (संझा, रजौन, बांका, 813105) — हर अध्याय के 50 VVI ऑब्जेक्टिव, दुनमरा और पचमरा प्रश्न उपलब्ध हैं।'
+            },
+            students: [],
+            payments: [],
+            testResults: [],
+            chapters: DEFAULT_CHAPTERS,
+            customQuestions: {},
+            unlockedIds: []
+        };
+
+        function encodeSecret(raw) {
+            let hash = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                hash ^= raw.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return 'ak_' + (hash >>> 0).toString(16);
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(APP_STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_STATE);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(DEFAULT_STATE),
+                    ...parsed,
+                    settings: { ...structuredClone(DEFAULT_STATE.settings), ...(parsed.settings || {}) }
+                };
+            } catch (err) {
+                return structuredClone(DEFAULT_STATE);
+            }
+        }
+
+        let appState = loadAppState();
+        function persistAppState() {
+            localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+        }
+
+        let studentProfile = null;
+        try {
+            studentProfile = JSON.parse(localStorage.getItem(STUDENT_REG_KEY)) || null;
+        } catch (err) {
+            studentProfile = null;
+        }
+
+        let uiState = {
+            selectedClass: studentProfile?.cls || '10th',
+            selectedSubject: 'phy',
+            activeView: 'home',
+            openedChapterId: null,
+            chapterDetailTab: 'mcq',
+            pendingOtpCode: null,
+            pendingStudentDraft: null,
+            otpCooldownSec: 0,
+            otpTimerId: null
+        };
+
+        // =====================================================================
+        // 2. PWA MANIFEST & SERVICE WORKER SETUP
+        // =====================================================================
+        const PWA_MANIFEST_JSON = {
+            name: 'Anand Academy - BSEB',
+            short_name: 'Anand Academy',
+            description: 'Anand Academy (Vill+Post - Sanjha, Rajoun, Banka, Bihar 813105) - Bihar Board Class 9-12 & Competition App by Anand Sir',
+            start_url: './index.html',
+            scope: './',
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#060A13',
+            theme_color: '#0f172a',
+            icons: [
+                {
+                    src: 'https://placehold.co/192x192/0f172a/f59e0b?text=AK',
+                    sizes: '192x192',
+                    type: 'image/png',
+                    purpose: 'any maskable'
+                },
+                {
+                    src: 'https://placehold.co/512x512/0f172a/f59e0b?text=ANAND+ACADEMY',
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'any maskable'
+                }
+            ]
+        };
+
+        const PWA_SW_CODE = `
+            const CACHE_NAME = 'anand-academy-bseb-cache-v1';
+            const CORE_ASSETS = ['./', './index.html', './manifest.json'];
+
+            self.addEventListener('install', (event) => {
+                event.waitUntil(
+                    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+                );
+                self.skipWaiting();
+            });
+
+            self.addEventListener('activate', (event) => {
+                event.waitUntil(
+                    caches.keys().then((keys) =>
+                        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                    )
+                );
+                self.clients.claim();
+            });
+
+            self.addEventListener('fetch', (event) => {
+                if (event.request.method !== 'GET') return;
+                event.respondWith(
+                    caches.match(event.request).then((cached) => {
+                        return cached || fetch(event.request).then((res) => {
+                            const clone = res.clone();
+                            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+                            return res;
+                        }).catch(() => caches.match('./index.html'));
+                    })
+                );
+            });
+        `;
+
+        let deferredInstallPrompt = null;
+
+        function setupPwaEnvironment() {
+            // Attach a dynamic manifest blob if running on http/https so browser PWA checks succeed cleanly
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                try {
+                    const manifestBlob = new Blob([JSON.stringify(PWA_MANIFEST_JSON)], { type: 'application/manifest+json' });
+                    const manifestUrl = URL.createObjectURL(manifestBlob);
+                    const linkEl = document.getElementById('dynamicManifestLink');
+                    if (linkEl) linkEl.setAttribute('href', manifestUrl);
+                } catch (err) {
+                    // Fallback to static href
+                }
+
+                if ('serviceWorker' in navigator) {
+                    window.addEventListener('load', () => {
+                        navigator.serviceWorker.register('./sw.js').catch(() => {
+                            // If sw.js is not hosted separately yet, register inline worker blob
+                            try {
+                                const swBlob = new Blob([PWA_SW_CODE], { type: 'application/javascript' });
+                                const swUrl = URL.createObjectURL(swBlob);
+                                navigator.serviceWorker.register(swUrl).catch(() => {});
+                            } catch (e) {}
+                        });
+                    });
+                }
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                showToast('आनंद अकैडमी ऐप इंस्टॉल करने के लिए तैयार है!', 'fa-download text-emerald-400');
+            });
+        }
+
+        function triggerPwaInstallOrGuide() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(() => {
+                    deferredInstallPrompt = null;
+                });
+                return;
+            }
+            openPwaInstallGuideDialog();
+        }
+
+        function openPwaInstallGuideDialog() {
+            openDialog(`
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-10 h-10 rounded-full shrink-0">${buildEmblemMarkup('w-full h-full')}</div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-white">ऐप इंस्टॉल और PWA सेटअप</h3>
+                            <p class="text-[11px] text-slate-400">${appState.settings.location}</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5 text-xs text-slate-300 bg-slate-950 border border-slate-800 rounded-2xl p-3.5 mb-3">
+                        <p class="font-extrabold text-emerald-400">मोबाइल होम स्क्रीन पर ऐप कैसे जोड़ें:</p>
+                        <p>• <b>Android (Chrome):</b> HTTPS लिंक खोलकर ऊपर दाईं ओर <b>⋮ (तीन डॉट)</b> दबाएं और <b>"Add to Home screen"</b> या <b>"Install app"</b> चुनें।</p>
+                        <p>• <b>iPhone (Safari):</b> नीचे <b>Share</b> बटन दबाएं और <b>"Add to Home Screen"</b> चुनें।</p>
+                        <p class="font-extrabold text-cyan-400 pt-1">साथ में रखने वाली PWA फ़ाइलें (यदि अलग होस्ट करें):</p>
+                        <p>• इस फ़ाइल को <b>index.html</b> नाम दें और साथ में <b>manifest.json</b> तथा <b>sw.js</b> रखें।</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="downloadPwaFile('manifest.json', JSON.stringify(PWA_MANIFEST_JSON, null, 2))" class="py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">
+                            manifest.json लें
+                        </button>
+                        <button onclick="downloadPwaFile('sw.js', PWA_SW_CODE.trim())" class="py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs">
+                            sw.js लें
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function downloadPwaFile(filename, content) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`${filename} डाउनलोड हो गई है।`, 'fa-download text-emerald-400');
+        }
+
+        // =====================================================================
+        // 3. CUSTOM EMBLEM & 3D ROTATING INTRO
+        // =====================================================================
+        function buildEmblemMarkup(sizeClass = 'w-full h-full') {
+            if (appState.settings.customEmblemDataUrl) {
+                return `
+                    <div class="relative ${sizeClass} rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-yellow-200 to-cyan-400 overflow-hidden shadow-lg">
+                        <img src="${appState.settings.customEmblemDataUrl}" alt="आनंद अकैडमी" class="w-full h-full object-cover rounded-full bg-slate-900">
+                    </div>
+                `;
+            }
+            return `
+                <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="akGoldCyanBadge" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FDE047"/>
+                            <stop offset="50%" stop-color="#F59E0B"/>
+                            <stop offset="100%" stop-color="#22D3EE"/>
+                        </linearGradient>
+                        <linearGradient id="akDarkSphere" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#111C33"/>
+                            <stop offset="100%" stop-color="#060A13"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="56" fill="url(#akDarkSphere)" stroke="url(#akGoldCyanBadge)" stroke-width="4.5"/>
+                    <circle cx="60" cy="60" r="49" fill="none" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="5 5"/>
+                    <circle cx="60" cy="39" r="13" fill="url(#akGoldCyanBadge)"/>
+                    <path d="M34 84 C34 66 45 58 60 58 C75 58 86 66 86 84" fill="#1E293B" stroke="url(#akGoldCyanBadge)" stroke-width="3"/>
+                    <path d="M60 63 L73 94 H65.5 L63.5 88.5 H56.5 L54.5 94 H47 L60 63 Z M60 72.5 L58.2 81.5 H61.8 L60 72.5 Z" fill="#FBBF24"/>
+                </svg>
+            `;
+        }
+
+        function refreshBrandVisuals() {
+            document.getElementById('splashEmblemHolder').innerHTML = buildEmblemMarkup('w-full h-full');
+            document.getElementById('headerEmblemHolder').innerHTML = buildEmblemMarkup('w-full h-full');
+            document.getElementById('bgWatermark').innerHTML = `
+                <div class="w-72 h-72 sm:w-96 sm:h-96 rounded-full">${buildEmblemMarkup('w-full h-full')}</div>
+                <p class="text-3xl sm:text-5xl font-extrabold tracking-wider text-white mt-3">${appState.settings.academyName}</p>
+            `;
+            document.getElementById('headerBrandTitle').textContent = appState.settings.academyName;
+            document.getElementById('headerBrandSub').textContent = appState.settings.shortBadgeText;
+            document.getElementById('splashLocationLine').textContent =
+                `डायरेक्टर: ${appState.settings.directorName} • ${appState.settings.location}`;
+        }
+
+        let introTimerRef = null;
+        function startIntroSequence() {
+            clearTimeout(introTimerRef);
+            introTimerRef = setTimeout(() => {
+                finishSplashIntro();
+            }, 3350);
+        }
+
+        function finishSplashIntro() {
+            clearTimeout(introTimerRef);
+            const splash = document.getElementById('splashScreen');
+            if (!splash) return;
+            splash.classList.add('opacity-0');
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                if (!studentProfile || !studentProfile.otpVerified) {
+                    openStudentRegistrationModal();
+                }
+            }, 420);
+        }
+
+        function replayIntroAnimation() {
+            const splash = document.getElementById('splashScreen');
+            const emblem = document.getElementById('splashEmblemHolder');
+            const bar = document.getElementById('splashProgressBar');
+            splash.classList.remove('hidden', 'opacity-0');
+            emblem.classList.remove('emblem-3d');
+            bar.classList.remove('splash-bar');
+            void emblem.offsetWidth;
+            void bar.offsetWidth;
+            emblem.classList.add('emblem-3d');
+            bar.classList.add('splash-bar');
+            startIntroSequence();
+        }
+
+        // =====================================================================
+        // 4. STUDENT REGISTRATION (NAME + CLASS/EXAM + 10-DIGIT MOBILE + 6-DIGIT OTP)
+        // =====================================================================
+        function openStudentRegistrationModal() {
+            uiState.pendingOtpCode = null;
+            uiState.pendingStudentDraft = null;
+            const defaultCls = studentProfile?.cls || uiState.selectedClass || '10th';
+
+            openDialog(`
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-full shrink-0">${buildEmblemMarkup('w-full h-full')}</div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-white">विद्यार्थी पंजीकरण (Mobile + OTP)</h3>
+                            <p class="text-[11px] text-slate-400">आनंद अकैडमी • ${appState.settings.location}</p>
+                        </div>
+                    </div>
+
+                    <div id="regFormStep" class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">विद्यार्थी का पूरा नाम:</label>
+                            <input id="regNameField" type="text" value="${studentProfile?.name || ''}" placeholder="अपना नाम लिखें" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">कक्षा / परीक्षा चुनें:</label>
+                            <select id="regClassField" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                                ${CLASS_EXAM_OPTIONS.map(c => `<option value="${c.id}" ${c.id === defaultCls ? 'selected' : ''}>${c.hi} (${c.label})</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">10 अंकों का मोबाइल नंबर:</label>
+                            <input id="regPhoneField" type="tel" maxlength="10" value="${studentProfile?.phone || ''}" placeholder="98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm tracking-wider">
+                        </div>
+                        <button onclick="requestStudentOtp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-sm shadow-lg">
+                            6-अंकीय OTP भेजें →
+                        </button>
+                    </div>
+
+                    <div id="otpVerifyStep" class="hidden space-y-3 text-xs">
+                        <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-200">
+                            <p class="font-bold">मोबाइल <span id="otpTargetPhoneLabel" class="font-mono text-white"></span> पर OTP भेजा गया है।</p>
+                            <p class="text-[11px] text-amber-300 mt-1">
+                                सत्यापन OTP कोड: <span id="demoOtpCodeBadge" class="font-mono font-extrabold text-sm bg-slate-950 px-2.5 py-0.5 rounded border border-amber-500/40"></span>
+                            </p>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">6-अंकीय OTP दर्ज करें:</label>
+                            <input id="regOtpInput" type="text" maxlength="6" placeholder="6 अंकों का OTP" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-cyan-500/50 text-white text-center text-lg font-mono tracking-widest">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <button onclick="resetToRegistrationForm()" class="text-slate-400 hover:text-white font-bold">← विवरण बदलें</button>
+                            <button id="otpResendAction" onclick="requestStudentOtp()" class="text-cyan-400 font-bold disabled:opacity-40">OTP पुनः भेजें</button>
+                        </div>
+                        <button onclick="confirmStudentOtpRegistration()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950 font-extrabold text-sm shadow-lg">
+                            OTP सत्यापित कर रजिस्टर करें
+                        </button>
+                    </div>
+                </div>
+            `, { lockClose: true });
+        }
+
+        function requestStudentOtp() {
+            const name = document.getElementById('regNameField').value.trim();
+            const cls = document.getElementById('regClassField').value;
+            const phone = document.getElementById('regPhoneField').value.trim();
+
+            if (!name || name.length < 2) {
+                showToast('कृपया अपना सही नाम दर्ज करें।', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
+            if (!/^[6-9]\d{9}$/.test(phone)) {
+                showToast('कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
+
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            uiState.pendingOtpCode = code;
+            uiState.pendingStudentDraft = { name, cls, phone };
+
+            document.getElementById('regFormStep').classList.add('hidden');
+            document.getElementById('otpVerifyStep').classList.remove('hidden');
+            document.getElementById('otpTargetPhoneLabel').textContent = `+91 ${phone}`;
+            document.getElementById('demoOtpCodeBadge').textContent = code;
+
+            runOtpCooldown(30);
+            showToast(`OTP ${code} जनरेट हो गया है।`, 'fa-key text-cyan-400');
+        }
+
+        function runOtpCooldown(seconds) {
+            clearInterval(uiState.otpTimerId);
+            uiState.otpCooldownSec = seconds;
+            const btn = document.getElementById('otpResendAction');
+            if (btn) btn.disabled = true;
+            uiState.otpTimerId = setInterval(() => {
+                uiState.otpCooldownSec--;
+                const rBtn = document.getElementById('otpResendAction');
+                if (!rBtn) {
+                    clearInterval(uiState.otpTimerId);
+                    return;
+                }
+                if (uiState.otpCooldownSec > 0) {
+                    rBtn.textContent = `पुनः भेजें (${uiState.otpCooldownSec}s)`;
+                    rBtn.disabled = true;
+                } else {
+                    rBtn.textContent = 'OTP पुनः भेजें';
+                    rBtn.disabled = false;
+                    clearInterval(uiState.otpTimerId);
+                }
+            }, 1000);
+        }
+
+        function resetToRegistrationForm() {
+            document.getElementById('otpVerifyStep').classList.add('hidden');
+            document.getElementById('regFormStep').classList.remove('hidden');
+        }
+
+        function confirmStudentOtpRegistration() {
+            const enteredOtp = document.getElementById('regOtpInput').value.trim();
+            if (!uiState.pendingOtpCode || enteredOtp !== uiState.pendingOtpCode) {
+                showToast('गलत OTP! सही 6-अंकीय OTP दर्ज करें।', 'fa-xmark text-rose-400');
+                return;
+            }
+
+            const draft = uiState.pendingStudentDraft;
+            const registeredAt = new Date().toLocaleString('hi-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            const record = {
+                id: 'stu-' + Date.now(),
+                name: draft.name,
+                cls: draft.cls,
+                phone: draft.phone,
+                registeredAt
+            };
+
+            studentProfile = { ...record, otpVerified: true };
+            localStorage.setItem(STUDENT_REG_KEY, JSON.stringify(studentProfile));
+
+            appState.students.unshift(record);
+            persistAppState();
+
+            uiState.selectedClass = draft.cls;
+            const subjs = SUBJECTS_BY_CLASS[draft.cls] || SUBJECTS_BY_CLASS['10th'];
+            uiState.selectedSubject = subjs[0].id;
+
+            closeDialog({ force: true });
+            renderClassStrip();
+            renderActiveView();
+            showToast(`स्वागत है ${draft.name}! आपका पंजीकरण पूरा हो गया है।`, 'fa-circle-check text-emerald-400');
+        }
+
+        function getDirectorWhatsAppHref(studentObj = null) {
+            const target = studentObj || studentProfile || appState.students[0] || {
+                name: 'नया विद्यार्थी',
+                cls: uiState.selectedClass,
+                phone: 'N/A',
+                registeredAt: new Date().toLocaleString('hi-IN')
+            };
+            const text =
+                `🎓 *आनंद अकैडमी — नया छात्र पंजीकरण*\n` +
+                `डायरेक्टर: ${appState.settings.directorName}\n` +
+                `पता: ${appState.settings.location}\n` +
+                `कुल पंजीकृत छात्र: *${appState.students.length}*\n` +
+                `नाम: *${target.name}*\n` +
+                `कक्षा: *${target.cls}*\n` +
+                `मोबाइल: *+91 ${target.phone}*\n` +
+                `समय: ${target.registeredAt}`;
+            const cleanDigits = (appState.settings.directorWhatsApp || '').replace(/\D/g, '');
+            const base = cleanDigits.length >= 10 ? `https://wa.me/${cleanDigits}` : 'https://wa.me/';
+            return `${base}?text=${encodeURIComponent(text)}`;
+        }
+
+        // =====================================================================
+        // 5. DIRECTOR PASSKEY SETUP, 3-ATTEMPT LOCKOUT & ADMIN DASHBOARD
+        // =====================================================================
+        function isDirectorLockedOut() {
+            return Boolean(appState.settings.lockedUntil && Date.now() < appState.settings.lockedUntil);
+        }
+
+        function openDirectorPortalModal() {
+            if (isDirectorLockedOut()) {
+                const remainingMins = Math.ceil((appState.settings.lockedUntil - Date.now()) / 60000);
+                openDialog(`
+                    <div class="text-center py-4">
+                        <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-rose-400">डायरेक्टर एक्सेस लॉक (Security Lockout)</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            लगातार ${MAX_DIRECTOR_ATTEMPTS} गलत पासकी प्रयासों के कारण सुरक्षा लॉक सक्रिय है। कृपया ${remainingMins} मिनट बाद पुनः प्रयास करें।
+                        </p>
+                    </div>
+                `);
+                return;
+            }
+
+            if (!appState.settings.directorKeyHash) {
+                openDialog(`
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-amber-400">निजी डायरेक्टर पासकी सेट करें</h3>
+                                <p class="text-[11px] text-slate-400">कोई पूर्व-निर्धारित पिन नहीं है — पहली बार अपनी निजी कुंजी बनाएं</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">नई निजी पासकी लिखें (कम से कम 6 अक्षर):</label>
+                                <input id="newDirPasskey1" type="password" placeholder="अपनी निजी पासकी" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">पासकी की पुष्टि करें:</label>
+                                <input id="newDirPasskey2" type="password" placeholder="पासकी दोबारा लिखें" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white">
+                            </div>
+                            <button onclick="createDirectorPasskey()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-sm">
+                                निजी पासकी सुरक्षित करें
+                            </button>
+                        </div>
+                    </div>
+                `);
+                return;
+            }
+
+            const attemptsUsed = appState.settings.failedAttempts || 0;
+            openDialog(`
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold text-white">डायरेक्टर लॉगिन (${appState.settings.directorName})</h3>
+                            <p class="text-[11px] text-slate-400">शेष प्रयास: ${Math.max(0, MAX_DIRECTOR_ATTEMPTS - attemptsUsed)} / ${MAX_DIRECTOR_ATTEMPTS}</p>
+                        </div>
+                    </div>
+                    <input id="dirPasskeyEntry" type="password" placeholder="अपनी निजी डायरेक्टर पासकी दर्ज करें" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-amber-500/40 text-white text-sm mb-3">
+                    <button onclick="verifyDirectorPasskey()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-sm">
+                        डायरेक्टर पैनल खोलें
+                    </button>
+                </div>
+            `);
+        }
+
+        function createDirectorPasskey() {
+            const p1 = document.getElementById('newDirPasskey1').value;
+            const p2 = document.getElementById('newDirPasskey2').value;
+            if (!p1 || p1.length < 6) {
+                showToast('कृपया कम से कम 6 अक्षरों की मजबूत पासकी बनाएं।', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
+            if (p1 !== p2) {
+                showToast('दोनों पासकी मेल नहीं खा रहीं।', 'fa-xmark text-rose-400');
+                return;
+            }
+            appState.settings.directorKeyHash = encodeSecret(p1);
+            appState.settings.failedAttempts = 0;
+            appState.settings.lockedUntil = 0;
+            persistAppState();
+            showToast('निजी डायरेक्टर पासकी सुरक्षित कर ली गई है।', 'fa-circle-check text-emerald-400');
+            renderDirectorDashboard('overview');
+        }
+
+        function verifyDirectorPasskey() {
+            const val = document.getElementById('dirPasskeyEntry').value;
+            if (encodeSecret(val) === appState.settings.directorKeyHash) {
+                appState.settings.failedAttempts = 0;
+                appState.settings.lockedUntil = 0;
+                persistAppState();
+                renderDirectorDashboard('overview');
+            } else {
+                appState.settings.failedAttempts = (appState.settings.failedAttempts || 0) + 1;
+                if (appState.settings.failedAttempts >= MAX_DIRECTOR_ATTEMPTS) {
+                    appState.settings.lockedUntil = Date.now() + DIRECTOR_LOCK_DURATION_MS;
+                    appState.settings.failedAttempts = 0;
+                    persistAppState();
+                    closeDialog({ force: true });
+                    showToast('3 गलत प्रयास! डायरेक्टर एक्सेस 15 मिनट के लिए लॉक कर दिया गया है।', 'fa-lock text-rose-400');
+                } else {
+                    persistAppState();
+                    showToast(`गलत पासकी! (${appState.settings.failedAttempts}/${MAX_DIRECTOR_ATTEMPTS})`, 'fa-xmark text-rose-400');
+                }
+            }
+        }
+
+        function renderDirectorDashboard(section = 'overview') {
+            const earningsTotal = appState.payments.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+            openDialog(`
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-full shrink-0">${buildEmblemMarkup('w-full h-full')}</div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-amber-400">डायरेक्टर पैनल — ${appState.settings.directorName}</h3>
+                                <p class="text-[10px] text-slate-400">${appState.settings.location}</p>
+                            </div>
+                        </div>
+                        <a href="${getDirectorWhatsAppHref()}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px] flex items-center gap-1">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mb-3">
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5 text-center">
+                            <p class="text-[10px] text-slate-400">पंजीकृत छात्र</p>
+                            <p class="text-lg font-extrabold text-cyan-400">${appState.students.length}</p>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5 text-center">
+                            <p class="text-[10px] text-slate-400">कुल कमाई</p>
+                            <p class="text-lg font-extrabold text-emerald-400">₹${earningsTotal}</p>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-2.5 text-center">
+                            <p class="text-[10px] text-slate-400">कुल अध्याय</p>
+                            <p class="text-lg font-extrabold text-amber-400">${appState.chapters.length}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 mb-3 text-[11px] font-extrabold">
+                        <button onclick="renderDirectorDashboard('overview')" class="py-1.5 rounded-lg ${section==='overview' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400'}">छात्र & आय</button>
+                        <button onclick="renderDirectorDashboard('access')" class="py-1.5 rounded-lg ${section==='access' ? 'bg-amber-500 text-slate-950' : 'text-slate-400'}">फ्री/पेड</button>
+                        <button onclick="renderDirectorDashboard('questions')" class="py-1.5 rounded-lg ${section==='questions' ? 'bg-purple-500 text-white' : 'text-slate-400'}">+ प्रश्न</button>
+                        <button onclick="renderDirectorDashboard('brand')" class="py-1.5 rounded-lg ${section==='brand' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}">लोगो & बैकअप</button>
+                    </div>
+
+                    ${section === 'overview' ? `
+                        <div class="space-y-3 max-h-72 overflow-y-auto pr-1 text-xs">
+                            <div>
+                                <h4 class="font-extrabold text-cyan-400 mb-1.5">पंजीकृत विद्यार्थियों की सूची (${appState.students.length})</h4>
+                                ${appState.students.length === 0
+                                    ? `<p class="text-slate-400 bg-slate-950 p-3 rounded-xl border border-slate-800">अभी कोई छात्र पंजीकृत नहीं है।</p>`
+                                    : appState.students.map(st => `
+                                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 mb-1.5 flex items-center justify-between gap-2">
+                                            <div>
+                                                <p class="font-extrabold text-white">${st.name} <span class="text-amber-400">(${st.cls})</span></p>
+                                                <p class="text-[11px] text-slate-400">+91 ${st.phone} • ${st.registeredAt}</p>
+                                            </div>
+                                            <a href="${getDirectorWhatsAppHref(st)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">अलर्ट</a>
+                                        </div>
+                                    `).join('')
+                                }
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-emerald-400 mb-1.5">पेमेंट व कमाई विवरण (${appState.payments.length})</h4>
+                                ${appState.payments.length === 0
+                                    ? `<p class="text-slate-400 bg-slate-950 p-3 rounded-xl border border-slate-800">अभी कोई पेड अनलॉक रिकॉर्ड नहीं है।</p>`
+                                    : appState.payments.map(pm => `
+                                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 mb-1.5 flex items-center justify-between">
+                                            <div>
+                                                <p class="font-bold text-white">${pm.item}</p>
+                                                <p class="text-[10px] text-slate-400">${pm.studentName} • UTR: ${pm.utr}</p>
+                                            </div>
+                                            <span class="font-extrabold text-emerald-400">+₹${pm.amount}</span>
+                                        </div>
+                                    `).join('')
+                                }
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${section === 'access' ? `
+                        <div class="space-y-2 max-h-72 overflow-y-auto pr-1 text-xs">
+                            ${appState.chapters.map(ch => `
+                                <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                                    <div class="truncate">
+                                        <span class="text-[10px] font-bold text-cyan-400">[${ch.cls}]</span>
+                                        <span class="font-bold text-white">${ch.title}</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <input id="priceInput-${ch.id}" type="number" min="1" value="${ch.price || 49}" class="w-14 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 font-mono text-[11px]">
+                                        <button onclick="toggleChapterPaidMode('${ch.id}')" class="px-2.5 py-1 rounded-lg font-extrabold text-[10px] ${
+                                            ch.isPaid ? 'bg-amber-500 text-slate-950' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                                        }">
+                                            ${ch.isPaid ? `PAID (₹${ch.price}) → FREE` : 'FREE → PAID'}
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    ${section === 'questions' ? `
+                        <div class="space-y-2 text-xs max-h-72 overflow-y-auto pr-1">
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">अध्याय चुनें:</label>
+                                <select id="newQChapterSel" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
+                                    ${appState.chapters.map(c => `<option value="${c.id}">[${c.cls}] ${c.title}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">प्रश्न प्रकार:</label>
+                                <select id="newQTypeSel" onchange="syncDirectorQuestionInputs()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
+                                    <option value="mcq">VVI ऑब्जेक्टिव (MCQ)</option>
+                                    <option value="short">दुनमरा (2-Mark Short)</option>
+                                    <option value="long">पचमरा (5-Mark Long)</option>
+                                </select>
+                            </div>
+                            <textarea id="newQPromptText" rows="2" placeholder="प्रश्न लिखें..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"></textarea>
+                            <div id="newQMcqOptions" class="grid grid-cols-2 gap-1.5">
+                                <input id="newQOpt0" type="text" placeholder="विकल्प A" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                                <input id="newQOpt1" type="text" placeholder="विकल्प B" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                                <input id="newQOpt2" type="text" placeholder="विकल्प C" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                                <input id="newQOpt3" type="text" placeholder="विकल्प D" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white">
+                                <select id="newQCorrectOpt" class="col-span-2 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-emerald-500/40 text-emerald-300 font-bold">
+                                    <option value="0">सही उत्तर: A</option>
+                                    <option value="1">सही उत्तर: B</option>
+                                    <option value="2">सही उत्तर: C</option>
+                                    <option value="3">सही उत्तर: D</option>
+                                </select>
+                            </div>
+                            <textarea id="newQAnswerText" rows="2" placeholder="उत्तर या व्याख्या लिखें..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"></textarea>
+                            <button onclick="saveCustomDirectorQuestion()" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold">
+                                प्रश्न जोड़ें
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    ${section === 'brand' ? `
+                        <div class="space-y-2.5 text-xs max-h-72 overflow-y-auto pr-1">
+                            <div>
+                                <label class="block font-bold text-amber-400 mb-1">अपना लोगो / फोटो अपलोड करें:</label>
+                                <input type="file" accept="image/*" onchange="handleEmblemUpload(event)" class="w-full text-[11px] text-slate-300 bg-slate-950 border border-slate-700 rounded-xl p-2">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-emerald-400 mb-1">UPI ID (पेमेंट के लिए):</label>
+                                <input id="setUpiField" type="text" value="${appState.settings.upiId}" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-cyan-400 mb-1">आनंद सर WhatsApp नंबर (देश कोड सहित):</label>
+                                <input id="setWaField" type="tel" value="${appState.settings.directorWhatsApp}" placeholder="9198XXXXXXXX" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">पता / बैज लाइन:</label>
+                                <input id="setBadgeField" type="text" value="${appState.settings.shortBadgeText}" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
+                            </div>
+                            <button onclick="saveBrandConfiguration()" class="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-extrabold">
+                                कॉन्फ़िगरेशन सेव करें
+                            </button>
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                                <button onclick="exportJsonBackup()" class="py-2 rounded-xl bg-slate-800 text-amber-300 font-bold">JSON बैकअप डाउनलोड</button>
+                                <label class="py-2 rounded-xl bg-slate-800 text-cyan-300 font-bold text-center cursor-pointer">
+                                    JSON इम्पोर्ट
+                                    <input type="file" accept="application/json" onchange="importJsonBackup(event)" class="hidden">
+                                </label>
+                            </div>
+                            <div class="pt-2 border-t border-slate-800">
+                                <label class="block font-bold text-rose-400 mb-1">निजी डायरेक्टर पासकी बदलें:</label>
+                                <input id="updateDirPasskeyInput" type="password" placeholder="नई पासकी (कम से कम 6 अक्षर)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white mb-1.5">
+                                <button onclick="updateExistingDirectorPasskey()" class="w-full py-2 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 font-bold">
+                                    पासकी अपडेट करें
+                                </button>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `);
+        }
+
+        function toggleChapterPaidMode(chId) {
+            const ch = appState.chapters.find(c => c.id === chId);
+            if (!ch) return;
+            const inputPrice = parseInt(document.getElementById(`priceInput-${chId}`)?.value, 10) || 49;
+            ch.isPaid = !ch.isPaid;
+            ch.price = ch.isPaid ? Math.max(1, inputPrice) : 0;
+            persistAppState();
+            renderDirectorDashboard('access');
+            renderActiveView();
+            showToast(`${ch.title} अब ${ch.isPaid ? `₹${ch.price} PAID` : 'FREE'} है।`, 'fa-tag text-amber-400');
+        }
+
+        function syncDirectorQuestionInputs() {
+            const type = document.getElementById('newQTypeSel').value;
+            document.getElementById('newQMcqOptions').classList.toggle('hidden', type !== 'mcq');
+        }
+
+        function saveCustomDirectorQuestion() {
+            const chId = document.getElementById('newQChapterSel').value;
+            const type = document.getElementById('newQTypeSel').value;
+            const prompt = document.getElementById('newQPromptText').value.trim();
+            const answer = document.getElementById('newQAnswerText').value.trim();
+
+            if (!prompt) {
+                showToast('कृपया प्रश्न लिखें।', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
+            if (!appState.customQuestions[chId]) {
+                appState.customQuestions[chId] = { mcqs: [], shorts: [], longs: [] };
+            }
+
+            if (type === 'mcq') {
+                const opts = [
+                    document.getElementById('newQOpt0').value.trim() || 'विकल्प A',
+                    document.getElementById('newQOpt1').value.trim() || 'विकल्प B',
+                    document.getElementById('newQOpt2').value.trim() || 'विकल्प C',
+                    document.getElementById('newQOpt3').value.trim() || 'विकल्प D'
+                ];
+                const ans = parseInt(document.getElementById('newQCorrectOpt').value, 10) || 0;
+                appState.customQuestions[chId].mcqs.unshift({ q: prompt, opts, ans, exp: answer || 'आनंद सर द्वारा जोड़ा गया VVI प्रश्न।' });
+            } else if (type === 'short') {
+                appState.customQuestions[chId].shorts.unshift({ q: prompt, a: answer || 'उत्तर शीघ्र जोड़ा जाएगा।' });
+            } else {
+                appState.customQuestions[chId].longs.unshift({ q: prompt, a: answer || 'विस्तृत उत्तर शीघ्र जोड़ा जाएगा।' });
+            }
+
+            persistAppState();
+            renderActiveView();
+            showToast('नया प्रश्न अध्याय में जुड़ गया!', 'fa-circle-check text-emerald-400');
+        }
+
+        function handleEmblemUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.settings.customEmblemDataUrl = e.target.result;
+                persistAppState();
+                refreshBrandVisuals();
+                renderDirectorDashboard('brand');
+                showToast('नया लोगो/फोटो अपडेट हो गया!', 'fa-image text-amber-400');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveBrandConfiguration() {
+            appState.settings.upiId = document.getElementById('setUpiField').value.trim() || 'anandsir@upi';
+            appState.settings.directorWhatsApp = document.getElementById('setWaField').value.trim();
+            appState.settings.shortBadgeText = document.getElementById('setBadgeField').value.trim() || DEFAULT_STATE.settings.shortBadgeText;
+            persistAppState();
+            refreshBrandVisuals();
+            renderActiveView();
+            showToast('सेटिंग्स सफलतापूर्वक सेव हो गईं।', 'fa-circle-check text-emerald-400');
+        }
+
+        function updateExistingDirectorPasskey() {
+            const updated = document.getElementById('updateDirPasskeyInput').value;
+            if (!updated || updated.length < 6) {
+                showToast('नई पासकी कम से कम 6 अक्षरों की रखें।', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
+            appState.settings.directorKeyHash = encodeSecret(updated);
+            persistAppState();
+            showToast('निजी डायरेक्टर पासकी बदल दी गई है।', 'fa-shield-check text-emerald-400');
+        }
+
+        function exportJsonBackup() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `anand-academy-backup-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('JSON बैकअप डाउनलोड हो गया।', 'fa-download text-emerald-400');
+        }
+
+        function importJsonBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && parsed.settings && Array.isArray(parsed.chapters)) {
+                        appState = { ...structuredClone(DEFAULT_STATE), ...parsed };
+                        persistAppState();
+                        refreshBrandVisuals();
+                        renderActiveView();
+                        renderDirectorDashboard('brand');
+                        showToast('बैकअप सफलतापूर्वक इम्पोर्ट हो गया!', 'fa-circle-check text-emerald-400');
+                    }
+                } catch (err) {
+                    showToast('अमान्य JSON फ़ाइल।', 'fa-xmark text-rose-400');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // =====================================================================
+        // 6. CHAPTER QUESTIONS (50 VVI OBJECTIVE, SHORT, LONG) & PAID UNLOCK
+        // =====================================================================
+        function getChapterBundle(chapter) {
+            const base = QUESTION_BANK[chapter.subj] || QUESTION_BANK.phy;
+            const custom = appState.customQuestions[chapter.id] || { mcqs: [], shorts: [], longs: [] };
+
+            const mcqs = [...custom.mcqs];
+            let cursor = 0;
+            while (mcqs.length < 50) {
+                const sample = base.mcqs[cursor % base.mcqs.length];
+                const num = mcqs.length + 1;
+                mcqs.push({
+                    qNo: num,
+                    q: cursor < base.mcqs.length ? sample.q : `[${chapter.title} • VVI #${num}] ${sample.q}`,
+                    opts: sample.opts,
+                    ans: sample.ans,
+                    exp: sample.exp
+                });
+                cursor++;
+            }
+
+            return {
+                mcqs,
+                shorts: [...custom.shorts, ...base.shorts],
+                longs: [...custom.longs, ...base.longs]
+            };
+        }
+
+        function isChapterUnlocked(chapter) {
+            if (!chapter.isPaid) return true;
+            return appState.unlockedIds.includes(chapter.id) || appState.unlockedIds.includes('master_pass_' + chapter.cls);
+        }
+
+        function openUpiUnlockModal(unlockId, itemTitle, amount) {
+            const upiUri = `upi://pay?pa=${encodeURIComponent(appState.settings.upiId)}&pn=${encodeURIComponent(appState.settings.directorName)}&am=${amount}&cu=INR`;
+            openDialog(`
+                <div class="text-center">
+                    <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300">डायरेक्ट UPI / QR भुगतान — ${appState.settings.directorName}</span>
+                    <h3 class="text-base font-extrabold text-white mt-1.5">${itemTitle}</h3>
+                    <p class="text-2xl font-extrabold text-emerald-400 my-2">₹${amount}</p>
+
+                    <div class="w-36 h-36 mx-auto bg-white p-2.5 rounded-2xl mb-3 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="#060A13">
+                            <rect x="8" y="8" width="24" height="24" fill="none" stroke="#060A13" stroke-width="5"/>
+                            <rect x="15" y="15" width="10" height="10"/>
+                            <rect x="68" y="8" width="24" height="24" fill="none" stroke="#060A13" stroke-width="5"/>
+                            <rect x="75" y="15" width="10" height="10"/>
+                            <rect x="8" y="68" width="24" height="24" fill="none" stroke="#060A13" stroke-width="5"/>
+                            <rect x="15" y="75" width="10" height="10"/>
+                            <rect x="44" y="14" width="12" height="12"/><rect x="42" y="36" width="16" height="14"/>
+                            <rect x="14" y="44" width="16" height="10"/><rect x="68" y="44" width="18" height="10"/>
+                            <rect x="44" y="66" width="12" height="22"/><rect x="66" y="68" width="22" height="18"/>
+                        </svg>
+                    </div>
+
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 mb-3 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">UPI ID:</span>
+                        <span class="font-mono font-extrabold text-amber-400">${appState.settings.upiId}</span>
+                    </div>
+
+                    <a href="${upiUri}" class="block w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs mb-3">
+                        UPI ऐप से भुगतान करें
+                    </a>
+
+                    <div class="text-left border-t border-slate-800 pt-3">
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">भुगतान के बाद UTR / Ref नंबर दर्ज करें:</label>
+                        <input id="upiRefInput" type="text" placeholder="UTR नंबर लिखें" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs mb-2">
+                        <button onclick="completePaidUnlock('${unlockId}', '${itemTitle.replace(/'/g, '')}', ${amount})" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">
+                            भुगतान पुष्टि करें और अनलॉक करें
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+
+        function completePaidUnlock(unlockId, itemTitle, amount) {
+            const utr = document.getElementById('upiRefInput').value.trim();
+            if (!utr || utr.length < 4) {
+                showToast('कृपया सही UTR / Ref नंबर दर्ज करें।', 'fa-triangle-exclamation text-amber-400');
+                return;
+            }
+
+            appState.payments.unshift({
+                id: 'pay-' + Date.now(),
+                studentName: studentProfile?.name || 'विद्यार्थी',
+                studentPhone: studentProfile?.phone || '',
+                item: itemTitle,
+                amount,
+                utr,
+                paidAt: new Date().toLocaleString('hi-IN', { dateStyle: 'short', timeStyle: 'short' })
+            });
+
+            if (!appState.unlockedIds.includes(unlockId)) {
+                appState.unlockedIds.push(unlockId);
+            }
+            persistAppState();
+            closeDialog();
+            renderActiveView();
+            showToast(`₹${amount} का भुगतान दर्ज हुआ! कंटेंट अनलॉक हो गया है।`, 'fa-circle-check text-emerald-400');
+        }
+
+        // =====================================================================
+        // 7. VIEWS: HOME, CHAPTERS, TESTS, FOLDERS, RESULTS
+        // =====================================================================
+        function renderClassStrip() {
+            const strip = document.getElementById('classStrip');
+            strip.innerHTML = CLASS_EXAM_OPTIONS.map(opt => {
+                const isActive = uiState.selectedClass === opt.id;
+                return `
+                    <button onclick="changeClassSelection('${opt.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition ${
+                        isActive
+                        ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 border-amber-400 shadow'
+                        : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600'
+                    }">${opt.hi}</button>
+                `;
+            }).join('');
+        }
+
+        function changeClassSelection(clsId) {
+            uiState.selectedClass = clsId;
+            const subjs = SUBJECTS_BY_CLASS[clsId] || SUBJECTS_BY_CLASS['10th'];
+            uiState.selectedSubject = subjs[0].id;
+            uiState.openedChapterId = null;
+            renderClassStrip();
+            renderActiveView();
+        }
+
+        function navigateTo(viewName, extra = {}) {
+            uiState.activeView = viewName;
+            if (extra.chapterId) uiState.openedChapterId = extra.chapterId;
+            else if (viewName !== 'chapters') uiState.openedChapterId = null;
+
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === viewName;
+                btn.classList.toggle('text-amber-400', active);
+                btn.classList.toggle('bg-amber-500/10', active);
+                btn.classList.toggle('text-slate-400', !active);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderActiveView();
+        }
+
+        function renderActiveView() {
+            const container = document.getElementById('mainContent');
+            if (uiState.activeView === 'home') container.innerHTML = renderHomeView();
+            else if (uiState.activeView === 'chapters') container.innerHTML = renderChaptersView();
+            else if (uiState.activeView === 'tests') container.innerHTML = renderTestsView();
+            else if (uiState.activeView === 'folders') container.innerHTML = renderFoldersView();
+            else if (uiState.activeView === 'results') container.innerHTML = renderResultsView();
+        }
+
+        function renderHomeView() {
+            const clsObj = CLASS_EXAM_OPTIONS.find(c => c.id === uiState.selectedClass) || CLASS_EXAM_OPTIONS[1];
+            const subjs = SUBJECTS_BY_CLASS[uiState.selectedClass] || SUBJECTS_BY_CLASS['10th'];
+
+            return `
+                <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-slate-900 to-cyan-500/15 border border-amber-500/30 p-3.5 mb-4 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-full shrink-0">${buildEmblemMarkup('w-full h-full')}</div>
+                        <div class="truncate">
+                            <p class="text-xs text-white font-bold truncate">${appState.settings.notice}</p>
+                            <p class="text-[10px] text-amber-300 font-semibold truncate">
+                                ${studentProfile ? `विद्यार्थी: ${studentProfile.name} (+91 ${studentProfile.phone})` : 'OTP पंजीकरण आवश्यक'}
+                            </p>
+                        </div>
+                    </div>
+                    <a href="${getDirectorWhatsAppHref()}" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-[11px] shrink-0 flex items-center gap-1">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span class="hidden sm:inline">WhatsApp अलर्ट</span>
+                    </a>
+                </div>
+
+                <div class="glass-panel rounded-3xl p-4 sm:p-5 mb-4 border border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                            ${clsObj.hi} • ${clsObj.label}
+                        </span>
+                        <span class="text-[11px] text-amber-400 font-bold">डायरेक्टर: ${appState.settings.directorName}</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white mb-1">
+                        हर अध्याय के 50 VVI ऑब्जेक्टिव, दुनमरा (2 अंक) व पचमरा (5 अंक)
+                    </h2>
+                    <p class="text-xs text-slate-300 mb-3.5">
+                        आनंद अकैडमी — ${appState.settings.location} | बिहार बोर्ड परीक्षा के लिए संपूर्ण अध्ययन व टेस्ट।
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="navigateTo('chapters')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs">
+                            <i class="fa-solid fa-book-open mr-1"></i> अध्याय खोलें
+                        </button>
+                        <button onclick="navigateTo('folders')" class="px-4 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs">
+                            <i class="fa-solid fa-folder-tree mr-1"></i> सभी फ़ोल्डर देखें
+                        </button>
+                    </div>
+                </div>
+
+                <h3 class="text-sm font-extrabold text-white mb-2.5 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-amber-400"></i> विषय (${clsObj.hi})
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    ${subjs.map(s => {
+                        const count = appState.chapters.filter(c => c.cls === uiState.selectedClass && c.subj === s.id).length;
+                        return `
+                            <div onclick="uiState.selectedSubject='${s.id}'; navigateTo('chapters')" class="cursor-pointer glass-panel rounded-2xl p-3.5 border border-slate-800 hover:border-amber-500/50 transition">
+                                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-base mb-2">
+                                    <i class="fa-solid ${s.icon}"></i>
+                                </div>
+                                <h4 class="text-xs sm:text-sm font-extrabold text-white leading-snug">${s.name}</h4>
+                                <p class="text-[10px] text-slate-400 mt-1">${count} अध्याय • 50 VVI प्रति अध्याय</p>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderChaptersView() {
+            if (uiState.openedChapterId) {
+                return renderSingleChapterDetail(uiState.openedChapterId);
+            }
+
+            const subjs = SUBJECTS_BY_CLASS[uiState.selectedClass] || SUBJECTS_BY_CLASS['10th'];
+            const chapters = appState.chapters.filter(c => c.cls === uiState.selectedClass && c.subj === uiState.selectedSubject);
+
+            return `
+                <div class="mb-3">
+                    <h2 class="text-lg font-extrabold text-white">अध्याय-वार सूची (${uiState.selectedClass})</h2>
+                    <p class="text-xs text-slate-400">हर अध्याय में 50 VVI ऑब्जेक्टिव, दुनमरा और पचमरा प्रश्न</p>
+                </div>
+
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3">
+                    ${subjs.map(s => `
+                        <button onclick="uiState.selectedSubject='${s.id}'; renderActiveView()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap border ${
+                            uiState.selectedSubject === s.id
+                            ? 'bg-amber-500 text-slate-950 border-amber-400'
+                            : 'bg-slate-900 text-slate-300 border-slate-800'
+                        }"><i class="fa-solid ${s.icon} mr-1"></i> ${s.name}</button>
+                    `).join('')}
+                </div>
+
+                <div class="space-y-2.5">
+                    ${chapters.length === 0
+                        ? `<div class="glass-panel rounded-2xl p-5 text-center text-xs text-slate-400">इस विषय के अध्याय शीघ्र जोड़े जाएंगे।</div>`
+                        : chapters.map(ch => {
+                            const unlocked = isChapterUnlocked(ch);
+                            return `
+                                <div onclick="onSelectChapterCard('${ch.id}')" class="cursor-pointer glass-panel rounded-2xl p-4 border border-slate-800 hover:border-amber-500/50 transition flex items-center justify-between gap-3">
+                                    <div class="flex items-start gap-3 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-amber-400 font-extrabold text-xs flex items-center justify-center shrink-0">
+                                            अ-${ch.num}
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                                ${unlocked
+                                                    ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">फ्री / अनलॉक</span>`
+                                                    : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300"><i class="fa-solid fa-lock mr-0.5"></i> ₹${ch.price} पेड</span>`
+                                                }
+                                                <span class="text-[10px] font-bold text-cyan-400">50 VVI • दुनमरा • पचमरा</span>
+                                            </div>
+                                            <h4 class="text-sm font-extrabold text-white leading-snug">${ch.title}</h4>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-2 rounded-xl text-xs font-extrabold shrink-0 ${unlocked ? 'bg-cyan-500 text-slate-950' : 'bg-amber-500 text-slate-950'}">
+                                        ${unlocked ? 'खोलें →' : 'अनलॉक'}
+                                    </span>
+                                </div>
+                            `;
+                        }).join('')
+                    }
+                </div>
+            `;
+        }
+
+        function onSelectChapterCard(chId) {
+            const ch = appState.chapters.find(c => c.id === chId);
+            if (!ch) return;
+            if (!isChapterUnlocked(ch)) {
+                openUpiUnlockModal(ch.id, `${ch.title} (${ch.cls})`, ch.price);
+                return;
+            }
+            uiState.openedChapterId = chId;
+            uiState.chapterDetailTab = 'mcq';
+            renderActiveView();
+        }
+
+        function renderSingleChapterDetail(chId) {
+            const ch = appState.chapters.find(c => c.id === chId);
+            const bundle = getChapterBundle(ch);
+            const tab = uiState.chapterDetailTab;
+
+            return `
+                <div class="mb-4">
+                    <button onclick="uiState.openedChapterId=null; renderActiveView()" class="text-xs font-bold text-cyan-400 mb-2 flex items-center gap-1">
+                        ← अध्याय सूची पर वापस जाएं
+                    </button>
+                    <div class="glass-panel rounded-2xl p-4 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-extrabold text-amber-400">${ch.cls} • अध्याय ${ch.num}</span>
+                            <h2 class="text-base font-extrabold text-white mt-0.5">${ch.title}</h2>
+                        </div>
+                        <button onclick="launchCbtTestForChapter('${ch.id}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold text-xs shadow-lg shrink-0">
+                            <i class="fa-solid fa-bolt mr-1"></i> 50-VVI CBT टेस्ट शुरू करें
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1.5 rounded-2xl border border-slate-800 mb-4">
+                    <button onclick="uiState.chapterDetailTab='mcq'; renderActiveView()" class="py-2 px-2 rounded-xl text-xs font-extrabold ${tab==='mcq' ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}">
+                        50 VVI ऑब्जेक्टिव
+                    </button>
+                    <button onclick="uiState.chapterDetailTab='short'; renderActiveView()" class="py-2 px-2 rounded-xl text-xs font-extrabold ${tab==='short' ? 'bg-cyan-500 text-slate-950' : 'text-slate-300'}">
+                        दुनमरा (2 अंक)
+                    </button>
+                    <button onclick="uiState.chapterDetailTab='long'; renderActiveView()" class="py-2 px-2 rounded-xl text-xs font-extrabold ${tab==='long' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300'}">
+                        पचमरा (5 अंक)
+                    </button>
+                </div>
+
+                ${tab === 'mcq' ? `
+                    <div class="space-y-3">
+                        ${bundle.mcqs.map((m, i) => `
+                            <div class="glass-panel rounded-2xl p-4 border border-slate-800">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-extrabold text-amber-400">प्रश्न ${i + 1} / 50 (VVI)</span>
+                                    <button onclick="revealMcqHint('hint-${i}')" class="text-[11px] font-bold text-cyan-400 underline">उत्तर देखें</button>
+                                </div>
+                                <p class="text-sm font-bold text-white mb-2.5">${m.q}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                    ${m.opts.map((opt, oIdx) => `
+                                        <div onclick="checkInlineChoice(this, ${oIdx === m.ans}, 'hint-${i}')" class="cursor-pointer p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 font-semibold">
+                                            <span class="font-extrabold text-amber-400 mr-1.5">(${['A','B','C','D'][oIdx]})</span> ${opt}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div id="hint-${i}" class="hidden mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+                                    <p class="font-extrabold">सही उत्तर: (${['A','B','C','D'][m.ans]}) ${m.opts[m.ans]}</p>
+                                    <p class="text-slate-300 mt-1">${m.exp}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                ${tab === 'short' ? `
+                    <div class="space-y-3">
+                        ${bundle.shorts.map((s, idx) => `
+                            <div class="glass-panel rounded-2xl p-4 border border-cyan-500/30">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">दुनमरा (2 अंक) #${idx + 1}</span>
+                                <h4 class="text-sm font-extrabold text-white mt-2 mb-2">${s.q}</h4>
+                                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed">${s.a}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                ${tab === 'long' ? `
+                    <div class="space-y-3.5">
+                        ${bundle.longs.map((l, idx) => `
+                            <div class="glass-panel rounded-2xl p-4 border border-emerald-500/30">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">पचमरा (5 अंक) #${idx + 1}</span>
+                                <h4 class="text-sm font-extrabold text-white mt-2 mb-2">${l.q}</h4>
+                                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs sm:text-sm text-slate-200 whitespace-pre-line leading-relaxed">${l.a}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function checkInlineChoice(el, isRight, hintId) {
+            el.classList.add(isRight ? 'border-emerald-500' : 'border-rose-500');
+            el.classList.add(isRight ? 'bg-emerald-500/20' : 'bg-rose-500/20');
+            document.getElementById(hintId).classList.remove('hidden');
+        }
+
+        function revealMcqHint(hintId) {
+            document.getElementById(hintId).classList.toggle('hidden');
+        }
+
+        function renderTestsView() {
+            const list = appState.chapters.filter(c => c.cls === uiState.selectedClass);
+            return `
+                <div class="mb-4">
+                    <h2 class="text-lg font-extrabold text-white">अध्याय-वार व वीकली टेस्ट (${uiState.selectedClass})</h2>
+                    <p class="text-xs text-slate-400">50 VVI प्रश्नों का समयबद्ध ऑनलाइन टेस्ट दें</p>
+                </div>
+                <div class="space-y-2.5">
+                    ${list.map(ch => {
+                        const unlocked = isChapterUnlocked(ch);
+                        return `
+                            <div class="glass-panel rounded-2xl p-4 border border-slate-800 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 mb-1">
+                                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">50 VVI TEST</span>
+                                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                                            ${unlocked ? 'फ्री टेस्ट' : '₹' + ch.price + ' पेड'}
+                                        </span>
+                                    </div>
+                                    <h4 class="text-sm font-extrabold text-white truncate">${ch.title}</h4>
+                                    <p class="text-[11px] text-slate-400">50 प्रश्न • 35 मिनट • लाइव परिणाम</p>
+                                </div>
+                                <button onclick="${unlocked ? `launchCbtTestForChapter('${ch.id}')` : `openUpiUnlockModal('${ch.id}', '${ch.title} टेस्ट', ${ch.price})`}"
+                                    class="px-4 py-2.5 rounded-xl font-extrabold text-xs shrink-0 ${unlocked ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white' : 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950'}">
+                                    ${unlocked ? 'टेस्ट दें' : '₹' + ch.price + ' अनलॉक'}
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderFoldersView() {
+            const masterPassId = 'master_pass_' + uiState.selectedClass;
+            const hasMasterPass = appState.unlockedIds.includes(masterPassId);
+
+            const folders = [
+                { badge: 'FREE', clsBadge: 'bg-emerald-500 text-slate-950', title: 'फ़्री कोर्स (Free Courses)', desc: 'निःशुल्क अध्याय, 50 VVI ऑब्जेक्टिव, दुनमरा और पचमरा नोट्स', actionLabel: 'फ़्री अध्याय खोलें', onClick: `navigateTo('chapters')` },
+                { badge: 'PAID', clsBadge: 'bg-amber-500 text-slate-950', title: 'पेड कोर्स (Paid Courses)', desc: `${uiState.selectedClass} संपूर्ण पेड मास्टर बैच — सीधा UPI भुगतान`, actionLabel: hasMasterPass ? 'अनलॉक है ✓' : '₹199 में अनलॉक', onClick: hasMasterPass ? `navigateTo('chapters')` : `openUpiUnlockModal('${masterPassId}', '${uiState.selectedClass} पेड मास्टर कोर्स', 199)` },
+                { badge: 'WEEKLY FREE', clsBadge: 'bg-cyan-400 text-slate-950', title: 'वीकली टेस्ट फ्री (Weekly Test Free)', desc: 'हर सप्ताह निःशुल्क अभ्यास टेस्ट और स्कोर विश्लेषण', actionLabel: 'फ़्री टेस्ट दें', onClick: `navigateTo('tests')` },
+                { badge: 'PAID TEST', clsBadge: 'bg-rose-500 text-white', title: 'पेड टेस्ट (Paid Test Series)', desc: 'विशेष परीक्षा टेस्ट सीरीज़ और मॉडल सेट अभ्यास', actionLabel: 'टेस्ट सूची खोलें', onClick: `navigateTo('tests')` },
+                { badge: 'CHAPTER TEST', clsBadge: 'bg-indigo-500 text-white', title: 'चैप्टर-वाइज टेस्ट (Chapter-wise Test)', desc: 'प्रत्येक अध्याय के 50 VVI प्रश्नों का अलग CBT टेस्ट', actionLabel: 'अध्याय टेस्ट चुनें', onClick: `navigateTo('tests')` },
+                { badge: 'BOOKS', clsBadge: 'bg-teal-400 text-slate-950', title: 'बुक फ़ोल्डर (Books)', desc: 'बिहार बोर्ड / SCERT / NCERT मुख्य पुस्तकों की अध्याय मार्गदर्शिका', actionLabel: 'बुक अध्याय देखें', onClick: `navigateTo('chapters')` },
+                { badge: 'E-BOOKS', clsBadge: 'bg-purple-500 text-white', title: 'ई-बुक फ़ोल्डर (E-Books)', desc: 'दुनमरा (2 अंक) व पचमरा (5 अंक) रिवीजन ई-नोट्स', actionLabel: `uiState.chapterDetailTab='long'; navigateTo('chapters')` }
+            ];
+
+            return `
+                <div class="mb-4">
+                    <h2 class="text-lg font-extrabold text-white">सभी अध्ययन फ़ोल्डर (${uiState.selectedClass})</h2>
+                    <p class="text-xs text-slate-400">फ़्री कोर्स, पेड कोर्स, वीकली टेस्ट, पेड टेस्ट, चैप्टर-वाइज टेस्ट, बुक व ई-बुक</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${folders.map(f => `
+                        <div class="glass-panel rounded-2xl p-4 border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded ${f.clsBadge}">${f.badge}</span>
+                                <h3 class="text-sm font-extrabold text-white mt-2">${f.title}</h3>
+                                <p class="text-xs text-slate-400 mt-1 mb-3.5">${f.desc}</p>
+                            </div>
+                            <button onclick="${f.onClick}" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-extrabold text-xs transition">
+                                ${f.actionLabel} →
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderResultsView() {
+            return `
+                <div class="mb-4 flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-white">मेरे परिणाम (My Results)</h2>
+                        <p class="text-xs text-slate-400">${studentProfile ? `${studentProfile.name} (${studentProfile.cls} • +91 ${studentProfile.phone})` : 'विद्यार्थी परिणाम'}</p>
+                    </div>
+                    <button onclick="openStudentRegistrationModal()" class="px-3 py-2 rounded-xl bg-slate-800 text-cyan-400 text-xs font-bold">
+                        पंजीकरण / OTP
+                    </button>
+                </div>
+
+                ${appState.testResults.length === 0
+                    ? `<div class="glass-panel rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-800">
+                        अभी तक कोई टेस्ट पूरा नहीं किया गया है। किसी भी अध्याय का 50-VVI टेस्ट दें।
+                       </div>`
+                    : `<div class="space-y-2.5">
+                        ${appState.testResults.map(r => `
+                            <div class="glass-panel rounded-2xl p-4 border border-slate-800 flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-xs font-extrabold text-amber-400">${r.cls}</p>
+                                    <h4 class="text-sm font-extrabold text-white">${r.chapterTitle}</h4>
+                                    <p class="text-[11px] text-slate-400">${r.dateStr}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-lg font-extrabold text-emerald-400">${r.score} / 50</p>
+                                    <p class="text-[10px] text-cyan-300 font-bold">${Math.round((r.score / 50) * 100)}%</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                       </div>`
+                }
+            `;
+        }
+
+        // =====================================================================
+        // 8. 50-VVI CBT TEST ENGINE
+        // =====================================================================
+        let cbtSession = null;
+        let cbtClockInterval = null;
+
+        function launchCbtTestForChapter(chId) {
+            const ch = appState.chapters.find(c => c.id === chId);
+            if (!ch) return;
+            const bundle = getChapterBundle(ch);
+
+            cbtSession = {
+                chapter: ch,
+                questions: bundle.mcqs.slice(0, 50),
+                index: 0,
+                selected: new Array(50).fill(null),
+                marked: new Array(50).fill(false),
+                secondsLeft: 35 * 60,
+                submitted: false
+            };
+
+            document.getElementById('cbtHeadingTitle').textContent = ch.title;
+            document.getElementById('cbtBadgeLabel').textContent = `${ch.cls} • 50 VVI ऑब्जेक्टिव टेस्ट`;
+            document.getElementById('cbtPalettePanel').classList.add('hidden');
+
+            const overlay = document.getElementById('cbtOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            clearInterval(cbtClockInterval);
+            cbtClockInterval = setInterval(() => {
+                if (!cbtSession || cbtSession.submitted) {
+                    clearInterval(cbtClockInterval);
+                    return;
+                }
+                cbtSession.secondsLeft--;
+                const mins = Math.floor(cbtSession.secondsLeft / 60);
+                const secs = cbtSession.secondsLeft % 60;
+                document.getElementById('cbtClockText').textContent =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (cbtSession.secondsLeft <= 0) submitCbtTest();
+            }, 1000);
+
+            renderCbtQuestionCard();
+        }
+
+        function toggleCbtPalette() {
+            const panel = document.getElementById('cbtPalettePanel');
+            panel.classList.toggle('hidden');
+            document.getElementById('cbtPaletteButtons').innerHTML = cbtSession.questions.map((_, i) => {
+                let btnCls = 'bg-slate-800 text-slate-300 border-slate-700';
+                if (cbtSession.marked[i]) btnCls = 'bg-amber-500 text-slate-950 border-amber-400';
+                else if (cbtSession.selected[i] !== null) btnCls = 'bg-emerald-500 text-slate-950 border-emerald-400';
+                return `<button onclick="cbtSession.index=${i}; renderCbtQuestionCard(); toggleCbtPalette()" class="h-8 rounded-lg font-extrabold text-[11px] border ${btnCls} ${cbtSession.index===i ? 'ring-2 ring-cyan-400' : ''}">${i+1}</button>`;
+            }).join('');
+        }
+
+        function renderCbtQuestionCard() {
+            const idx = cbtSession.index;
+            const qItem = cbtSession.questions[idx];
+            const picked = cbtSession.selected[idx];
+
+            document.getElementById('cbtStage').innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-2">
+                        <span class="text-amber-400">प्रश्न ${idx + 1} / 50</span>
+                        <span>1 अंक प्रति प्रश्न</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-gradient-to-r from-amber-400 to-cyan-400" style="width:${((idx+1)/50)*100}%"></div>
+                    </div>
+                    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 mb-4">
+                        <p class="text-base font-extrabold text-white leading-relaxed">${qItem.q}</p>
+                    </div>
+                    <div class="space-y-2.5 mb-5">
+                        ${qItem.opts.map((opt, oIdx) => `
+                            <button onclick="cbtSession.selected[${idx}]=${oIdx}; renderCbtQuestionCard()" class="w-full text-left p-3.5 rounded-2xl border flex items-center gap-3 transition ${
+                                picked === oIdx ? 'option-selected text-white' : 'bg-slate-900/70 border-slate-800 text-slate-200'
+                            }">
+                                <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-xs shrink-0 ${picked === oIdx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}">
+                                    ${['A','B','C','D'][oIdx]}
+                                </span>
+                                <span class="text-sm font-bold">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                    <button onclick="cbtSession.marked[${idx}]=!cbtSession.marked[${idx}]; renderCbtQuestionCard()" class="px-3 py-2 rounded-xl text-xs font-bold border ${cbtSession.marked[idx] ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-slate-900 border-slate-700 text-slate-300'}">
+                        रिव्यू
+                    </button>
+                    <div class="flex gap-2">
+                        ${idx > 0 ? `<button onclick="cbtSession.index--; renderCbtQuestionCard()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white font-bold text-xs">← पिछला</button>` : ''}
+                        ${idx < 49 ? `<button onclick="cbtSession.index++; renderCbtQuestionCard()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs">अगला →</button>` : ''}
+                        <button onclick="submitCbtTest()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">सबमिट</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitCbtTest() {
+            clearInterval(cbtClockInterval);
+            cbtSession.submitted = true;
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            cbtSession.questions.forEach((q, i) => {
+                if (cbtSession.selected[i] === q.ans) correctCount++;
+                else if (cbtSession.selected[i] !== null) wrongCount++;
+            });
+
+            appState.testResults.unshift({
+                id: 'res-' + Date.now(),
+                cls: cbtSession.chapter.cls,
+                chapterTitle: cbtSession.chapter.title,
+                score: correctCount,
+                dateStr: new Date().toLocaleString('hi-IN', { dateStyle: 'short', timeStyle: 'short' })
+            });
+            persistAppState();
+
+            document.getElementById('cbtStage').innerHTML = `
+                <div class="text-center pb-8">
+                    <div class="rounded-3xl bg-slate-900 border border-amber-500/40 p-5">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300">टेस्ट परिणाम तैयार</span>
+                        <h3 class="text-base font-extrabold text-white mt-2">${cbtSession.chapter.title}</h3>
+                        <div class="grid grid-cols-3 gap-2 my-4">
+                            <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                                <p class="text-[10px] text-slate-400">कुल स्कोर</p>
+                                <p class="text-xl font-extrabold text-amber-400">${correctCount} / 50</p>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                                <p class="text-[10px] text-slate-400">सही</p>
+                                <p class="text-xl font-extrabold text-emerald-400">${correctCount}</p>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                                <p class="text-[10px] text-slate-400">गलत</p>
+                                <p class="text-xl font-extrabold text-rose-400">${wrongCount}</p>
+                            </div>
+                        </div>
+                        <button onclick="exitCbtTest(); navigateTo('results')" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-sm">
+                            रिजल्ट देखें
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function exitCbtTest() {
+            clearInterval(cbtClockInterval);
+            const overlay = document.getElementById('cbtOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        // =====================================================================
+        // 9. DIALOG, TOAST & INITIALIZATION
+        // =====================================================================
+        let isDialogLocked = false;
+        let toastTimeoutRef = null;
+
+        function openDialog(contentHtml, options = { lockClose: false }) {
+            isDialogLocked = Boolean(options.lockClose);
+            const closeBtn = document.getElementById('dialogCloseBtn');
+            if (closeBtn) closeBtn.classList.toggle('hidden', isDialogLocked);
+            document.getElementById('dialogBody').innerHTML = contentHtml;
+            const backdrop = document.getElementById('dialogBackdrop');
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+        }
+
+        function closeDialog(options = { force: false }) {
+            if (isDialogLocked && !options.force) return;
+            isDialogLocked = false;
+            const backdrop = document.getElementById('dialogBackdrop');
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+        }
+
+        function showToast(msg, iconCls = 'fa-circle-check text-emerald-400') {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastText').textContent = msg;
+            document.getElementById('toastIconBox').innerHTML = `<i class="fa-solid ${iconCls}"></i>`;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeoutRef);
+            toastTimeoutRef = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3200);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupPwaEnvironment();
+            refreshBrandVisuals();
+            renderClassStrip();
+            renderActiveView();
+            startIntroSequence();
+        });
+    </script>
+</body>
+</html>
